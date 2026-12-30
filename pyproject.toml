@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nssoa-chronosnitch"
+version = "0.1.0"
+description = "Detect authoritative NS/SOA serial drift from dig dumps; flags lagging nameservers."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Ayush Kandwal"}]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+]
+
+[project.scripts]
+chronosnitch = "nssoa_chronosnitch.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["nssoa_chronosnitch*"]
